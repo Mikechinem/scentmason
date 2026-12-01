@@ -116,7 +116,7 @@ export default function RechargeableDiffuserPage() {
       <section className="px-4 py-10">
         <div className="mx-auto w-full max-w-[480px] rounded-2xl border-2 border-[#3B1F0E] bg-[#FAF7F2] p-6 text-center">
           <p className="text-[20px] font-extrabold uppercase tracking-wider text-[#3B1F0E] sm:text-[21px]">
-            60 Days No Charging
+            14 Days No Charging
           </p>
 
           <div className="mx-auto mt-4 w-full max-w-[320px] overflow-hidden rounded-xl border border-[#3B1F0E]/15">
