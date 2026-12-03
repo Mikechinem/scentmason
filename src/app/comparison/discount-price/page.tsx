@@ -95,15 +95,11 @@ export default function RechargeableDiffuserPage() {
       {/* Hero */}
       <section className="px-4 pb-10 pt-[calc(5rem+env(safe-area-inset-top))] text-center sm:pt-28">
 
-
-        <h1 className="mx-auto mt-4 max-w-[620px] text-[25px] font-normal leading-9 tracking-tight text-black sm:text-[28px]">
-          Make Your Home Smell Like A Luxury Hotel <span className="font-bold">Without Constantly Remembring To Spray</span><br></br>Air-Freshners
-        </h1>
-
         <p className="inline-block rounded-full bg-[#FAF7F2] px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-[#3B1F0E] border border-[#3B1F0E]/10">
           Automatic Fragrance Machine (Rechargeable)
         </p>
-      
+        
+ 
 <div className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-2xl border border-black/10">
   <img
     src="https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/real%20image_handing.png?updatedAt=1780844410915"
@@ -111,6 +107,9 @@ export default function RechargeableDiffuserPage() {
     className="h-auto w-full object-cover"
   />
 </div>
+        <h1 className="mx-auto mt-4 max-w-[620px] text-[25px] font-normal leading-9 tracking-tight text-black sm:text-[28px]">
+          The Diffuser That Makes Your Home Smell Expensive Like Those Luxurious 5-star Hotels <span className="font-bold">Without You Needing To Remember Spraying</span><br></br>Air-Freshners Or Anything At All
+        </h1>
 
   {/* PRICING HIGHLIGHT */}
       <section className="px-4 py-10">

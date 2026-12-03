@@ -17,48 +17,24 @@ const PRODUCT_IMAGES: ProductImage[] = [
     alt: "ScentMason automatic fragrance machine",
   },
   {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_11.jpg",
-    alt: "ScentMason fragrance machine lifestyle",
+    src: "https://ik.imagekit.io/j1e78ujalr/DiifuserWithOils/machineWithOils5.png",
+    alt: "ScentMason fragrance machine with oils",
   },
   {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_09.jpg",
-    alt: "ScentMason fragrance machine in a home",
+    src: "https://ik.imagekit.io/j1e78ujalr/DiifuserWithOils/machineWithOils2.png",
+    alt: "ScentMason fragrance machine with oils",
   },
   {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_03.jpg",
-    alt: "ScentMason fragrance machine product detail",
+    src: "https://ik.imagekit.io/j1e78ujalr/DiifuserWithOils/machineWithOils3.png",
+    alt: "ScentMason fragrance machine with oils",
   },
   {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_10.jpg",
-    alt: "ScentMason automatic fragrance machine",
+    src: "https://ik.imagekit.io/j1e78ujalr/DiifuserWithOils/machineWithOils2x.png",
+    alt: "ScentMason fragrance machine with oils",
   },
   {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_01.jpg",
-    alt: "ScentMason automatic fragrance diffuser",
-  },
-  {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_06.jpg",
-    alt: "ScentMason fragrance machine",
-  },
-  {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_02.jpg",
-    alt: "ScentMason diffuser product view",
-  },
-  {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_12.jpg",
-    alt: "ScentMason automatic fragrance machine",
-  },
-  {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_07.jpg",
-    alt: "ScentMason diffuser in a premium interior",
-  },
-  {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_13.jpg",
-    alt: "ScentMason automatic fragrance machine detail",
-  },
-  {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/ScentMason_Carousel_04.jpg",
-    alt: "ScentMason fragrance diffuser lifestyle",
+    src: "https://ik.imagekit.io/j1e78ujalr/DiifuserWithOils/machineWithOils4.png",
+    alt: "ScentMason fragrance machine with oils",
   },
 ];
 
