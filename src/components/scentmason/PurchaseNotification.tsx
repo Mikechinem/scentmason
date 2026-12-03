@@ -132,7 +132,7 @@ export default function PurchaseNotification() {
     <aside
       role="status"
       aria-live="polite"
-      className={`fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-4 z-[60] flex h-44 w-44 flex-col justify-between rounded-2xl border border-[#C9A44C]/55 bg-[#FAF7F2] p-4 text-[#3B1F0E] shadow-[0_12px_35px_rgba(59,31,14,0.24)] transition-all duration-300 ease-out sm:bottom-6 sm:left-6 sm:h-52 sm:w-52 sm:p-5 ${
+      className={`fixed bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-4 z-[60] flex h-36 w-44 flex-col justify-start gap-3 rounded-2xl border border-[#C9A44C]/55 bg-[#FAF7F2] p-4 text-[#3B1F0E] shadow-[0_12px_35px_rgba(59,31,14,0.24)] transition-all duration-300 ease-out sm:bottom-6 sm:left-6 sm:h-40 sm:w-52 sm:gap-3 sm:p-5 ${
         isVisible
           ? "translate-y-0 scale-100 opacity-100"
           : "translate-y-3 scale-95 opacity-0"
