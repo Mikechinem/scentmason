@@ -9,7 +9,7 @@ type ProductImage = {
 
 const PRODUCT_IMAGES: ProductImage[] = [
   {
-    src: "https://ik.imagekit.io/j1e78ujalr/scentmasonimg/12x.png",
+    src: "https://ik.imagekit.io/j1e78ujalr/DiifuserWithOils/diff_setting_guide.png",
     alt: "ScentMason automatic fragrance machine",
   },
   {
