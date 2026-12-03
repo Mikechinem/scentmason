@@ -54,8 +54,8 @@ export default function SocialTestimonia() {
             <div
               key={testimonial.src}
               className="
-                w-[84vw] max-w-[390px]
-                flex-shrink-0 snap-center
+                w-[80%] max-w-[390px]
+                flex-shrink-0 snap-start
                 overflow-hidden rounded-2xl
                 border border-white/10
                 bg-white

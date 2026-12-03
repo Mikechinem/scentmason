@@ -1,8 +1,9 @@
 import XseriesProductGallery from "@/components/scentmason/XseriesProductGallery";
 import LiveTestimonial from "@/components/scentmason/LiveTestimonial";
-import ScrollReveal from "@/components/scentmason/ScrollReveal";
+import DiffuserBenefitsSection from "@/components/scentmason/DiffuserBenefitsSection";
 import HeroGallery from "@/components/scentmason/HeroGallery";
 import XVideoUsecase from "@/components/scentmason/XVideoUsecase";
+import XImageUseCase from "@/components/scentmason/XImageUseCase";
 import MiniDiffuserGraveyard from "@/components/scentmason/MiniDiffuserGraveyard";
 import SocialTestimonial from "@/components/scentmason/SocialTestimonia"
 import ScentMasonFAQ from "@/components/scentmason/ScentMasonFAQ";
@@ -95,21 +96,28 @@ export default function RechargeableDiffuserPage() {
       {/* Hero */}
       <section className="px-4 pb-10 pt-[calc(5rem+env(safe-area-inset-top))] text-center sm:pt-28">
 
-        <p className="inline-block rounded-full bg-[#FAF7F2] px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-[#3B1F0E] border border-[#3B1F0E]/10">
-          Automatic Fragrance Machine (Rechargeable)
-        </p>
-        
- 
-<div className="mx-auto mt-8 w-full max-w-[520px] overflow-hidden rounded-2xl border border-black/10">
-  <img
-    src="https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/real%20image_handing.png?updatedAt=1780844410915"
-    alt="ScentMason rechargeable automatic fragrance diffuser"
-    className="h-auto w-full object-cover"
-  />
-</div>
-        <h1 className="mx-auto mt-4 max-w-[620px] text-[25px] font-normal leading-9 tracking-tight text-black sm:text-[28px]">
-          The Diffuser That Makes Your Home Smell Expensive Like Those Luxurious 5-star Hotels <span className="font-bold">Without You Needing To Remember Spraying</span><br></br>Air-Freshners Or Anything At All
-        </h1>
+        <div className="mx-auto mt-6 grid w-full max-w-5xl grid-cols-1 items-center gap-6 rounded-[2rem] border-2 border-[#C9A44C]/70 ring-1 ring-[#C9A44C]/20 bg-gradient-to-br from-[#FAF7F2] via-white to-[#F6EFE7] p-4 shadow-[0_18px_50px_rgba(59,31,14,0.08),0_0_24px_rgba(201,164,76,0.14)] sm:mt-8 sm:grid-cols-2 sm:gap-8 sm:p-8 lg:p-10">
+          <div className="mx-auto max-w-[560px] sm:text-left">
+            <h1 className="text-[32px] font-semibold leading-[1.1] tracking-tight text-black sm:text-[38px] md:text-[44px]">
+              This diffuser makes your home smell <span className="font-extrabold text-[#A27B5C]">luxurious</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
+            </h1>
+            <p className="mt-3 text-[20px] font-semibold leading-7 text-black/75 sm:text-[21px] md:text-[24px] md:leading-8">
+              Without you remembering to spray all the time.
+            </p>
+          </div>
+
+          <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/70 p-1 shadow-[0_12px_32px_rgba(59,31,14,0.12)] sm:max-w-none">
+            <img
+              src="https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/real%20image_handing.png?updatedAt=1780844410915"
+              alt="ScentMason rechargeable automatic fragrance diffuser"
+              className="block h-auto w-full rounded-[1.25rem] object-contain"
+            />
+          </div>
+
+          <p className="text-xl font-extrabold uppercase tracking-wide text-red-600 sm:col-span-2 sm:text-2xl">
+            Try it and testify
+          </p>
+        </div>
 
   {/* PRICING HIGHLIGHT */}
       <section className="px-4 py-10">
@@ -117,6 +125,11 @@ export default function RechargeableDiffuserPage() {
           <p className="text-[20px] font-extrabold uppercase tracking-wider text-[#3B1F0E] sm:text-[21px]">
             14 Days No Charging
           </p>
+
+           <p className="inline-block rounded-full bg-[#FAF7F2] px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-[#3B1F0E] border border-[#3B1F0E]/10">
+          Automatic Fragrance Machine (Rechargeable)
+        </p>
+        
 
           <div className="mx-auto mt-4 w-full max-w-[320px] overflow-hidden rounded-xl border border-[#3B1F0E]/15">
             <img
@@ -147,13 +160,31 @@ export default function RechargeableDiffuserPage() {
           </div>
         </div>
       </section>
-
-        <CTAButton />
+     <CTAButton />
       </section>
-      <XseriesProductGallery />
-      <LiveTestimonial />
+      <div className="mx-3 my-4 overflow-hidden rounded-3xl border border-[#C77785]/25 shadow-[0_0_26px_rgba(199,119,133,0.12)]">
+        <SocialTestimonial />
+      </div>
+      <div className="mx-3 my-4 overflow-hidden rounded-3xl border border-[#C9A44C]/30 shadow-[0_0_28px_rgba(201,164,76,0.14)]">
+        <DiffuserBenefitsSection />
+      </div>
+      <div className="mx-3 my-4 overflow-hidden rounded-3xl border border-[#A27B5C]/25 shadow-[0_0_26px_rgba(162,123,92,0.12)]">
+        <XseriesProductGallery />
+      </div>
+<section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#C9A44C]/25 shadow-[0_0_26px_rgba(201,164,76,0.12)]">
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Make shared moments feel more welcoming</h2>
+          <p className="mt-2 text-base leading-6 text-black/65">A gentle fragrance mist helps your home feel ready for family time.</p>
+          <XImageUseCase
+            src="https://ik.imagekit.io/j1e78ujalr/DiffusImageUsecase/diffuser_useCases_family.png"
+            alt="Family enjoying a fresh, welcoming home"
+            className="mt-5"
+          />
+        </div>
+      </section>
+     
       
-<section className="py-12">
+<section className="py-12 mx-3 my-4 rounded-3xl border border-[#A27B5C]/25 shadow-[0_0_26px_rgba(162,123,92,0.12)]">
   <div className="mx-auto max-w-xl px-4">
     <h2 className="mx-auto max-w-xl text-center text-2xl font-bold">
   Imagine coming home to a fresh-smelling house. All Day. Every Day. Without the constant spraying.
@@ -166,12 +197,23 @@ export default function RechargeableDiffuserPage() {
   </div>
 </section>
 
+      <section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#829A7B]/30 shadow-[0_0_26px_rgba(130,154,123,0.13)]">
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">A fresher feel for your workday</h2>
+          <p className="mt-2 text-base leading-6 text-black/65">Keep your office feeling comfortable while you focus.</p>
+          <XImageUseCase
+            src="https://ik.imagekit.io/j1e78ujalr/DiffusImageUsecase/diffuser_useCases_office.png"
+            alt="ScentMason diffuser in an office setting"
+            className="mt-5"
+          />
+        </div>
+      </section>
 
-      <HeroGallery />
+<div className="mx-3 my-4 overflow-hidden rounded-3xl border border-[#C9A44C]/20 shadow-[0_0_26px_rgba(201,164,76,0.11)]">
+  <HeroGallery />
+</div>
 
-      
-
-      <section className="py-12">
+<section className="py-12 mx-3 my-4 rounded-3xl border border-[#8798A8]/25 shadow-[0_0_26px_rgba(135,152,168,0.12)]">
   <div className="mx-auto max-w-xl px-4">
     <h2 className="mx-auto max-w-xl text-center text-2xl font-bold">
   Place it anywhere you want...works automatically without you remembering to spray.
@@ -186,7 +228,7 @@ export default function RechargeableDiffuserPage() {
 
 
       {/* No more bad odour */}
-      <section className="px-4 py-10 text-center">
+      <section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#C77762]/25 shadow-[0_0_26px_rgba(199,119,98,0.12)]">
        <h2 className="mx-auto max-w-[600px] text-[23px] font-bold leading-9 tracking-tight text-black">
   Your home should <span className="text-red-600">never embarrass you</span> even when visitors come <span className="underline decoration-black/30 decoration-2">unannounced</span>. This <span className="text-amber-600">Smart diffuser</span> helps you kick-out annoying odour in your:
 </h2>
@@ -211,33 +253,20 @@ export default function RechargeableDiffuserPage() {
         </div>
      </section>
 
-<section className="py-12">
-  <div className="mx-auto max-w-xl px-4">
-    <h2 className="mx-auto max-w-xl text-center text-2xl font-bold">
-  Keep your walls flawless. Zero drilling, zero stress, just instant freshness.
-</h2>
-
-    <XVideoUsecase
-      src="https://res.cloudinary.com/doatbjjtn/video/upload/v1788080752/M0821_wva946.mp4"
-    />
-  </div>
-</section>
-
-
-      <section className="py-12">
-  <div className="mx-auto max-w-xl px-4">
-    <h2 className="mx-auto max-w-xl text-center text-2xl font-bold">
-  A pleasant way to keep your space smelling fresh always.
-</h2>
-
-    <XVideoUsecase
-      src="https://res.cloudinary.com/doatbjjtn/video/upload/v1788080755/N0811_sdkzpu.mp4"
-    />
-  </div>
-</section>
+<section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#9280A8]/25 shadow-[0_0_26px_rgba(146,128,168,0.12)]">
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Settle into a calmer reading nook</h2>
+          <p className="mt-2 text-base leading-6 text-black/65">Add a soft fragrance to the quiet moments you make for yourself.</p>
+          <XImageUseCase
+            src="https://ik.imagekit.io/j1e78ujalr/DiffusImageUsecase/diffuser_useCases%20reading.png"
+            alt="A relaxed reading space with a ScentMason diffuser"
+            className="mt-5"
+          />
+        </div>
+      </section>
 
       {/* Why you'll love it */}
-      <section className="bg-white px-4 py-14 text-center">
+      <section className="bg-[#171411] px-4 py-14 text-center mx-3 my-4 rounded-3xl border border-[#C9A44C]/35 shadow-[0_0_30px_rgba(201,164,76,0.14)]">
   {/* Premium Luxury Badge & Headings */}
   <div className="inline-block mx-auto">
     <span className="text-[12px] font-bold uppercase tracking-widest text-[#A27B5C] bg-[#A27B5C]/10 px-3 py-1 rounded-full">
@@ -245,7 +274,7 @@ export default function RechargeableDiffuserPage() {
     </span>
   </div>
   
-  <h2 className="mt-4 text-[28px] font-extrabold tracking-tight text-black leading-tight sm:text-[36px]">
+  <h2 className="mt-4 text-[28px] font-extrabold tracking-tight text-white leading-tight sm:text-[36px]">
     Why You’ll Love the ScentMason Intelligent Diffuser
   </h2>
 
@@ -254,7 +283,7 @@ export default function RechargeableDiffuserPage() {
     {whyLove.map((item) => (
       <li 
         key={item} 
-        className="flex gap-4 items-start p-4 rounded-xl border border-zinc-100 bg-zinc-50/50 shadow-sm transition-all duration-200 hover:border-zinc-200"
+        className="flex gap-4 items-start p-4 rounded-xl border border-white/10 bg-white/5 shadow-sm transition-all duration-200 hover:border-white/25"
       >
         {/* ScentMason Luxury Brown SVG Check Icon */}
         <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A27B5C]/10 text-[#A27B5C] mt-0.5">
@@ -269,7 +298,7 @@ export default function RechargeableDiffuserPage() {
         </div>
 
         {/* Scaled Text Label */}
-        <p className="text-[17px] font-semibold leading-relaxed text-zinc-900">
+        <p className="text-[17px] font-semibold leading-relaxed text-white/90">
           {item}
         </p>
       </li>
@@ -277,7 +306,7 @@ export default function RechargeableDiffuserPage() {
   </ul>
 
   {/* Premium Wall Mount Image Display Block */}
-  <div className="mx-auto mt-10 w-full max-w-[520px] overflow-hidden rounded-2xl border border-black/10 shadow-sm">
+  <div className="mx-auto mt-10 w-full max-w-[520px] overflow-hidden rounded-2xl border border-white/10 shadow-sm">
     <img
       src="https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/compare-real-design.png?updatedAt=1780833409537"
       alt="ScentMason diffuser mounted seamlessly on a wall"
@@ -292,11 +321,35 @@ export default function RechargeableDiffuserPage() {
   </div>
 </section>
 
-<SocialTestimonial />
-      
+      <section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#C98F62]/25 shadow-[0_0_26px_rgba(201,143,98,0.12)]">
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Make room to unwind</h2>
+          <p className="mt-2 text-base leading-6 text-black/65">A pleasant scent helps your space feel a little more restful.</p>
+          <XImageUseCase
+            src="https://ik.imagekit.io/j1e78ujalr/DiffusImageUsecase/diffuser_useCases%20relaxing.png"
+            alt="A peaceful space set up for relaxing with a diffuser"
+            className="mt-5"
+          />
+        </div>
+      </section>
 
+
+      <section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#829A7B]/25 shadow-[0_0_26px_rgba(130,154,123,0.12)]">
+        <div className="mx-auto max-w-xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">No harsh chemicals, convenient for infants and pets</h2>
+          <p className="mt-2 text-base leading-6 text-black/65">Bring a fresh, comfortable feeling to the moments you share at home.</p>
+          <XImageUseCase
+            src="https://ik.imagekit.io/j1e78ujalr/DiffusImageUsecase/baynadmother_combined.png"
+            alt="Mother and child enjoying a comfortable home"
+            className="mt-5"
+          />
+        </div>
+      </section>
+      <div className="mx-3 my-4 overflow-hidden rounded-3xl border border-[#C77785]/25 shadow-[0_0_26px_rgba(199,119,133,0.12)]">
+        <LiveTestimonial />
+      </div>
       {/* What's inside */}
-      <section className="px-4 py-10 text-center">
+      <section className="px-4 py-10 text-center mx-3 my-4 rounded-3xl border border-[#A27B5C]/20 shadow-[0_0_26px_rgba(162,123,92,0.12)]">
         <h2 className="mt-4 text-[28px] font-extrabold tracking-tight text-black leading-tight sm:text-[36px]">
           What Is Inside Your Order?
         </h2>
@@ -322,7 +375,9 @@ export default function RechargeableDiffuserPage() {
       </section>
 
        {/* FAQ */}
-      <ScentMasonFAQ />
+      <div className="mx-3 my-4 overflow-hidden rounded-3xl border border-[#9280A8]/25 shadow-[0_0_26px_rgba(146,128,168,0.12)]">
+        <ScentMasonFAQ />
+      </div>
 
       {/* ORDER */}
       <section id="order-form-start" className="scroll-mt-[calc(5rem+env(safe-area-inset-top))] px-4 py-10">
@@ -345,7 +400,7 @@ export default function RechargeableDiffuserPage() {
 
 
       {/* Contact */}
-         <section className="mx-4 my-10 rounded-[2rem] bg-white px-6 py-12 text-center shadow-[0_20px_60px_rgba(0,0,0,0.12)] ring-1 ring-black/5 sm:mx-10 sm:px-10 sm:py-16">
+         <section className="mx-4 my-10 rounded-[2rem] bg-white px-6 py-12 text-center shadow-[0_20px_60px_rgba(0,0,0,0.12),0_0_28px_rgba(201,164,76,0.14)] ring-1 ring-black/5 sm:mx-10 sm:px-10 sm:py-16 border border-[#C9A44C]/25">
         <p className="mx-auto max-w-3xl text-[25px] font-semibold leading-[1.25] text-black sm:text-[34px]">
           Have questions? Call us on{" "}
           <a href="tel:07064969603" className="inline-block font-black text-black underline decoration-black/30 underline-offset-4">

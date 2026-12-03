@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type ProductImage = {
   src: string;
@@ -40,8 +40,19 @@ const PRODUCT_IMAGES: ProductImage[] = [
 
 export default function XseriesProductGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const mobileTrackRef = useRef<HTMLDivElement | null>(null);
 
   const activeImage = PRODUCT_IMAGES[activeIndex];
+
+  const selectMobileImage = (index: number) => {
+    setActiveIndex(index);
+    const track = mobileTrackRef.current;
+    const slide = track?.children[index] as HTMLElement | undefined;
+    if (track && slide) {
+      const left = slide.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+      track.scrollTo({ left, behavior: "smooth" });
+    }
+  };
 
   const previousImage = () => {
     setActiveIndex((current) =>
@@ -221,65 +232,70 @@ export default function XseriesProductGallery() {
       ========================================== */}
       <div className="md:hidden">
 
-        {/* Main image */}
-        <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-[#f7f7f5]">
+        {/* Main image carousel */}
+        <div className="relative">
+          <div
+            ref={mobileTrackRef}
+            onScroll={(event) => {
+              const track = event.currentTarget;
+              const trackLeft = track.getBoundingClientRect().left;
+              let nearestIndex = 0;
+              let nearestDistance = Number.POSITIVE_INFINITY;
 
-          <div className="aspect-square w-full">
-            <img
-              key={activeImage.src}
-              src={activeImage.src}
-              alt={activeImage.alt}
-              className="h-full w-full object-cover"
-              draggable={false}
-            />
+              Array.from(track.children).forEach((slide, index) => {
+                const distance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+                if (distance < nearestDistance) {
+                  nearestIndex = index;
+                  nearestDistance = distance;
+                }
+              });
+
+              if (nearestIndex !== activeIndex) setActiveIndex(nearestIndex);
+            }}
+            className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {PRODUCT_IMAGES.map((image, index) => (
+              <div
+                key={image.src}
+                className="relative aspect-square w-[80%] shrink-0 snap-start overflow-hidden rounded-2xl border border-black/10 bg-[#f7f7f5]"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="h-full w-full object-cover"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  draggable={false}
+                />
+                {index === activeIndex && (
+                  <div className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                    {index + 1} / {PRODUCT_IMAGES.length}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
 
-          {/* Previous */}
           <button
             type="button"
-            onClick={previousImage}
+            onClick={() => selectMobileImage((activeIndex - 1 + PRODUCT_IMAGES.length) % PRODUCT_IMAGES.length)}
             aria-label="Previous product image"
-            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md backdrop-blur active:scale-95"
+            className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md backdrop-blur active:scale-95"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </button>
 
-          {/* Next */}
           <button
             type="button"
-            onClick={nextImage}
+            onClick={() => selectMobileImage((activeIndex + 1) % PRODUCT_IMAGES.length)}
             aria-label="Next product image"
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md backdrop-blur active:scale-95"
+            className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md backdrop-blur active:scale-95"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
-
-          {/* Image counter */}
-          <div className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-            {activeIndex + 1} / {PRODUCT_IMAGES.length}
-          </div>
         </div>
 
         {/* Mobile thumbnails */}
@@ -291,7 +307,7 @@ export default function XseriesProductGallery() {
               <button
                 key={image.src}
                 type="button"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => selectMobileImage(index)}
                 aria-label={`View product image ${index + 1}`}
                 aria-current={isActive ? "true" : undefined}
                 className={`h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl border-2 bg-[#f7f7f5] transition-all ${
