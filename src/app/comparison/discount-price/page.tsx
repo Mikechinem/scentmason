@@ -100,7 +100,7 @@ export default function RechargeableDiffuserPage() {
         <div className="mx-auto mt-6 grid w-full max-w-5xl grid-cols-1 items-center gap-6 rounded-[2rem] border-2 border-[#C9A44C]/70 ring-1 ring-[#C9A44C]/20 bg-gradient-to-br from-[#FAF7F2] via-white to-[#F6EFE7] p-4 shadow-[0_18px_50px_rgba(59,31,14,0.08),0_0_24px_rgba(201,164,76,0.14)] sm:mt-8 sm:grid-cols-2 sm:gap-8 sm:p-8 lg:p-10">
           <div className="mx-auto max-w-[560px] sm:text-left">
             <h1 className="text-[32px] font-semibold leading-[1.1] tracking-tight text-black sm:text-[38px] md:text-[44px]">
-              This diffuser makes your home smell <span className="font-extrabold text-[#A27B5C]">luxurious</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
+              This diffuser makes your home smell <span className="font-extrabold text-[#A27B5C]">Expensive</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
             </h1>
             <p className="mt-3 text-[20px] font-semibold leading-7 text-black/75 sm:text-[21px] md:text-[24px] md:leading-8">
               Without you remembering to spray all the time.
