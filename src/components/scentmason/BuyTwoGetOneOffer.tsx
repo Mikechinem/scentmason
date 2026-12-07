@@ -1,5 +1,5 @@
 import Image from "next/image";
-import OfferCountdown, { OFFER_ENDS_AT } from "@/components/scentmason/OfferCountdown";
+import OfferCountdown from "@/components/scentmason/OfferCountdown";
 
 type BuyTwoGetOneOfferProps = {
   /** Destination for the order CTA. Defaults to the existing flash-sale form anchor. */
@@ -64,11 +64,7 @@ export default function BuyTwoGetOneOffer({
                 Claim the 3-set offer
               </a>
 
-              <OfferCountdown
-                endsAt={OFFER_ENDS_AT}
-                variant="light"
-                className="mt-5"
-              />
+              <OfferCountdown className="mt-5" />
             </div>
           </div>
         </div>

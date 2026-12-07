@@ -9,7 +9,7 @@ import SocialTestimonial from "@/components/scentmason/SocialTestimonia"
 import ScentMasonFAQ from "@/components/scentmason/ScentMasonFAQ";
 import BuyTwoGetOneOrderForm from "@/components/scentmason/BuyTwoGetOneOrderForm";
 import PurchaseNotification from "@/components/scentmason/PurchaseNotification";
-import OfferCountdown, { OFFER_ENDS_AT } from "@/components/scentmason/OfferCountdown";
+import OfferCountdown from "@/components/scentmason/OfferCountdown";
 
 
 
@@ -105,7 +105,7 @@ export default function RechargeableDiffuserPage() {
               Make your home smell <span className="font-extrabold text-[#A27B5C]">Expensive</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
             </h1>
             <p className="mt-3 text-[20px] font-semibold leading-7 text-black/75 sm:text-[21px] md:text-[24px] md:leading-8">
-              Without you remembering to spray all the time.
+              Without you spraying Air-Freshner all the time.
             </p>
           </div>
 
@@ -303,11 +303,7 @@ export default function RechargeableDiffuserPage() {
             </p>
           </div>
 
-          <OfferCountdown
-            endsAt={OFFER_ENDS_AT}
-            variant="dark"
-            className="my-6"
-          />
+          <OfferCountdown className="my-6" />
 
           <BuyTwoGetOneOrderForm />
         </div>
