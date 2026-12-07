@@ -102,13 +102,12 @@ export default function RechargeableDiffuserPage() {
         <div className="mx-auto mt-6 grid w-full max-w-5xl grid-cols-1 items-center gap-6 rounded-[2rem] border-2 border-[#C9A44C]/70 ring-1 ring-[#C9A44C]/20 bg-gradient-to-br from-[#FAF7F2] via-white to-[#F6EFE7] p-4 shadow-[0_18px_50px_rgba(59,31,14,0.08),0_0_24px_rgba(201,164,76,0.14)] sm:mt-8 sm:grid-cols-2 sm:gap-8 sm:p-8 lg:p-10">
           <div className="mx-auto max-w-[560px] sm:text-left">
             <h1 className="text-[32px] font-semibold leading-[1.1] tracking-tight text-black sm:text-[38px] md:text-[44px]">
-              Make your home smell <span className="font-extrabold text-[#A27B5C]">Expensive</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
+              Make Your Home Smell And Feel<span className="font-extrabold text-[#A27B5C]">Expensive</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
             </h1>
             <p className="mt-3 text-[20px] font-semibold leading-7 text-black/75 sm:text-[21px] md:text-[24px] md:leading-8">
               Without you spraying Air-Freshner all the time.
             </p>
           </div>
-
           <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/70 p-1 shadow-[0_12px_32px_rgba(59,31,14,0.12)] sm:max-w-none">
             <img
               src="https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/real%20image_handing.png?updatedAt=1780844410915"
