@@ -117,7 +117,7 @@ export default function RechargeableDiffuserPage() {
             />
           </div>
 
-          <p className="mx-auto w-fit rounded-full border border-[#C9A44C]/60 bg-[#C9A44C]/10 px-5 py-2.5 text-2xl font-black uppercase tracking-[0.04em] text-red-600 shadow-sm sm:col-span-2 sm:px-7 sm:py-3 sm:text-3xl">
+          <p className="mx-auto w-fit rounded-full border border-[#C9A44C]/60 bg-[#C9A44C]/10 px-5 py-2.5 text-2xl font-black uppercase tracking-[0.04em] text-black/80 shadow-sm sm:col-span-2 sm:px-7 sm:py-3 sm:text-3xl">
             ₦26,990 PER SET
           </p>
         </div>
