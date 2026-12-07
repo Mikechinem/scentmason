@@ -5,7 +5,7 @@ import LiveTestimonial from "@/components/scentmason/LiveTestimonial";
 import HeroGallery from "@/components/scentmason/HeroGallery";
 import XVideoUsecase from "@/components/scentmason/XVideoUsecase";
 import XImageUseCase from "@/components/scentmason/XImageUseCase";
-import SocialTestimonial from "@/components/scentmason/SocialTestimonia"
+import SocialTestimonial from "@/components/scentmason/SocialTestimonia";
 import ScentMasonFAQ from "@/components/scentmason/ScentMasonFAQ";
 import BuyTwoGetOneOrderForm from "@/components/scentmason/BuyTwoGetOneOrderForm";
 import PurchaseNotification from "@/components/scentmason/PurchaseNotification";
@@ -36,51 +36,6 @@ const whyLove = [
   "No-drill mount — sticks up with the included mount, no drilling your wall.",
 ];
 
-const testimonials = [
-  {
-    name: "Lydia Apat",
-    text: "I’ve used other fragrance machines before, but this one is different. It’s stronger, lasts longer, and even after months of use, the fragrance still comes out really well.",
-    avatar: "https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/woman_diff1.png",
-  },
-  {
-    name: "Emeka Nwagbaraocha",
-    text: "I bought one for my office and one for home. Odours are gone, and I honestly feel calmer during work. Pay on delivery made it easy for me.",
-    avatar: "https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/man_diff3.png",
-  },
-  {
-    name: " Mrs Tolu Martin",
-    text: "Simple setup, clean look, and the fragrance throw is strong without being overpowering. Worth every naira.",
-    avatar: "https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/womandiff4.png",
-  },
-  
-  
-  {
-    name: "Ibrahim Sule",
-    text: "Bought this for my shop. Customers comment on the smell before they even say hello. Good investment.",
-    avatar: "https://ik.imagekit.io/j1e78ujalr/boxify_testimonilas_edited/perfume_diffuser_48hrs-60days/man_diff2.png?updatedAt=1782326017349",
-  },
-  
-];
-
-function WhatsAppButton() {
-  return (
-    <a
-      href="https://wa.me/2349044319665"
-      className="mx-auto mt-6 flex w-full max-w-[320px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-center text-[19px] font-semibold text-white"
-    >
-      <svg
-        viewBox="0 0 32 32"
-        className="h-5 w-5 shrink-0"
-        fill="#ffffff"
-        aria-hidden="true"
-      >
-        <path d="M16.001 3C9.373 3 4 8.373 4 15.001c0 2.385.694 4.6 1.885 6.466L4 29l7.73-1.838A11.94 11.94 0 0 0 16.001 27C22.629 27 28 21.629 28 15.001 28 8.373 22.629 3 16.001 3zm6.992 16.99c-.295.83-1.452 1.59-2.31 1.762-.797.158-1.5.225-3.193-.42-2.726-1.04-4.484-3.78-4.62-3.95-.137-.17-1.103-1.47-1.103-2.8 0-1.33.7-1.984.95-2.255.246-.27.535-.337.713-.337.178 0 .357 0 .513.008.165.008.387-.063.605.462.224.54.762 1.86.83 1.994.067.135.112.293.022.47-.09.178-.135.288-.27.443-.135.157-.284.35-.405.47-.135.135-.276.282-.118.55.157.27.7 1.155 1.504 1.873 1.04.927 1.917 1.213 2.187 1.348.27.135.428.113.586-.067.157-.18.674-.785.854-1.055.18-.27.36-.225.605-.135.246.09 1.564.738 1.832.872.27.135.45.202.516.315.067.113.067.652-.227 1.483z" />
-      </svg>
-      Chat Us On WhatsApp
-    </a>
-  );
-}
-
 function CTAButton({ label = "YES! I WANT TO BUY NOW" }: { label?: string }) {
   return (
     <a
@@ -100,11 +55,14 @@ export default function RechargeableDiffuserPage() {
       <section className="px-4 pb-10 pt-[calc(5rem+env(safe-area-inset-top))] text-center sm:pt-28">
 
         <div className="mx-auto mt-6 grid w-full max-w-5xl grid-cols-1 items-center gap-6 rounded-[2rem] border-2 border-[#C9A44C]/70 ring-1 ring-[#C9A44C]/20 bg-gradient-to-br from-[#FAF7F2] via-white to-[#F6EFE7] p-4 shadow-[0_18px_50px_rgba(59,31,14,0.08),0_0_24px_rgba(201,164,76,0.14)] sm:mt-8 sm:grid-cols-2 sm:gap-8 sm:p-8 lg:p-10">
-          <div className="mx-auto max-w-[560px] sm:text-left">
-            <h1 className="text-[32px] font-semibold leading-[1.1] tracking-tight text-black sm:text-[38px] md:text-[44px]">
-              Make Your Home Smell And Feel<span className="font-extrabold text-[#A27B5C]">Expensive</span> like a <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
+          <div className="mx-auto w-full max-w-[560px] text-center sm:text-left">
+            <h1 className="text-balance text-[clamp(2rem,6vw,2.75rem)] font-semibold leading-[1.08] tracking-tight text-black">
+              Make your home smell and feel{" "}
+              <span className="font-extrabold text-[#A27B5C]">expensive</span>{" "}
+              like a{" "}
+              <span className="font-extrabold text-[#A27B5C]">5-star hotel.</span>
             </h1>
-            <p className="mt-3 text-[20px] font-semibold leading-7 text-black/75 sm:text-[21px] md:text-[24px] md:leading-8">
+            <p className="mx-auto mt-4 max-w-[34rem] text-[18px] font-semibold leading-7 text-black/75 sm:mx-0 sm:text-[21px] md:text-[24px] md:leading-8">
               Without you spraying Air-Freshner all the time.
             </p>
           </div>
