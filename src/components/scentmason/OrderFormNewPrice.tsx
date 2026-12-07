@@ -292,15 +292,31 @@ const getOrCreateScentMasonVisitorId = () => {
 
     const orderFingerprint = `sm_order_${cleanPhone}_${finalSets}_${finalOil}`;
 
-    if (typeof window !== "undefined" && localStorage.getItem(orderFingerprint)) {
+    if (typeof window !== "undefined") {
 
-      setSubmittedTotal(currentTotal);
+      const previousOrderTimestamp = localStorage.getItem(orderFingerprint);
 
-      setSubmittedPackage(SET_PRICING[finalSets as SetOption].label);
+      if (previousOrderTimestamp) {
 
-      setSubmitted(true);
+        const parsedTimestamp = Number(previousOrderTimestamp);
 
-      return;
+        // Older entries used "true" and did not include a timestamp.
+        const submittedAt = Number.isFinite(parsedTimestamp)
+          ? parsedTimestamp
+          : Date.now();
+
+        if (!Number.isFinite(parsedTimestamp)) {
+          localStorage.setItem(orderFingerprint, String(submittedAt));
+        }
+
+        if (Date.now() - submittedAt < 24 * 60 * 60 * 1000) {
+          setError("An order with this phone number and package was already placed within the last 24 hours. Please try again later.");
+          return;
+        }
+
+        localStorage.removeItem(orderFingerprint);
+
+      }
 
     }
 
@@ -491,7 +507,7 @@ const getOrCreateScentMasonVisitorId = () => {
 
       }
 
-      if (typeof window !== "undefined") localStorage.setItem(orderFingerprint, "true");
+      if (typeof window !== "undefined") localStorage.setItem(orderFingerprint, String(Date.now()));
 
       setSubmittedTotal(numericValue);
 
