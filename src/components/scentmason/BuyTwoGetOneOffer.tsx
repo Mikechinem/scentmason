@@ -52,26 +52,11 @@ export default function BuyTwoGetOneOffer({
               <p className="mt-2 text-[2.65rem] font-black leading-none tracking-[-0.05em] text-black sm:text-5xl">
                 ₦49,990
               </p>
-              <p className="mt-2 text-base font-bold leading-6 text-black/80 sm:text-lg">
-                When you buy 2 diffusers, you get 1 complete set free. This is a limited-time offer.
-             </p>
-
-              <div className="my-5 h-px bg-black/20 sm:my-6" />
-
-              <div className="rounded-2xl bg-black px-4 py-4 text-white sm:px-5">
-                <p className="text-lg font-black leading-snug text-white sm:text-xl">
-                  About ₦16,700 per diffuser with this offer
-                </p>
-                <p className="mt-2 text-base font-bold leading-6 text-red-400 sm:text-lg">
-                  This effective price applies only when you take the offer.
-                </p>
-              </div>
-
-              <p className="mt-5 text-sm font-medium leading-6 text-black/80 sm:mt-6 sm:text-base">
-                <span className="font-black text-black">Single diffuser = </span>{" "}
-                ₦26,990 Per set.  
+              <p className="mt-2 text-base font-bold leading-6 text-red-600 sm:text-lg">
+               When you buy 2 diffusers, you get 1 complete set free. This is a limited-time offer.
               </p>
 
+              <div className="my-5 h-px bg-black/20 sm:my-6" />
               <a
                 href={ctaHref}
                 className="mt-6 inline-flex min-h-16 w-full items-center justify-center rounded-2xl bg-[#25D366] px-6 py-4 text-center text-base font-black leading-tight text-black shadow-[0_12px_28px_rgba(0,0,0,0.24)] transition hover:bg-[#20bd5b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black active:scale-[0.99] sm:mt-7 sm:text-lg"
