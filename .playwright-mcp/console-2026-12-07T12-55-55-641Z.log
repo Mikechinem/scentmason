@@ -1,0 +1,16 @@
+[     855ms] [LOG] TikTok Pixel ENV: D8L8EQJC77UAV4NU1SRG @ http://127.0.0.1:3001/_next/static/chunks/13jwyrby6ybj-.js:302
+[     882ms] [LOG] 🆔 [Meta Pixel] PageView eventId generated: 9e8c405d-987f-40a6-93ad-acdffd2f617c @ :147
+[     883ms] [LOG] 🔎 [Meta Pixel] Browser identifiers: {fbp: missing, fbc: missing} @ :237
+[     885ms] [LOG] ⚙️ [Meta Pixel] Component mounted. Active tracking IDs: [1002851855934536, 1516991846496975, 1014838137622223] @ http://127.0.0.1:3001/_next/static/chunks/13jwyrby6ybj-.js:1
+[     887ms] [LOG] [Meta Pixel] Active Testing Session! Route Code matched: TEST33801 @ http://127.0.0.1:3001/_next/static/chunks/13jwyrby6ybj-.js:1
+[    2111ms] [LOG] ✅ [Meta Pixel] /api/track/pageview response: {success: true, eventId: 9e8c405d-987f-40a6-93ad-acdffd2f617c, successfulAccounts: 3, deduplication: Object, userData: Object} @ :290
+[   15916ms] [LOG] [Meta Pixel] Fired 'MidEngagementReader'. Production-Safe Mode: false @ http://127.0.0.1:3001/_next/static/chunks/13jwyrby6ybj-.js:1
+[   25847ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   26108ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   27361ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   29941ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   30900ms] [LOG] [Meta Pixel] Fired 'HighEngagementReader'. Production-Safe Mode: false @ http://127.0.0.1:3001/_next/static/chunks/13jwyrby6ybj-.js:1
+[   33932ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   38459ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   46890ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
+[   47150ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT @ https://k.clarity.ms/collect:1
