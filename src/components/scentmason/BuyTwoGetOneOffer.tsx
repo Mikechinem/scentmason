@@ -61,7 +61,7 @@ export default function BuyTwoGetOneOffer({
                 href={ctaHref}
                 className="mt-6 inline-flex min-h-16 w-full items-center justify-center rounded-2xl bg-[#25D366] px-6 py-4 text-center text-base font-black leading-tight text-black shadow-[0_12px_28px_rgba(0,0,0,0.24)] transition hover:bg-[#20bd5b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black active:scale-[0.99] sm:mt-7 sm:text-lg"
               >
-                Claim the 3-set offer
+                Claim the extra 1 set for free offer
               </a>
 
               <OfferCountdown className="mt-5" />
