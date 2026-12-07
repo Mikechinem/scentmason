@@ -61,7 +61,7 @@ export default function OfferCountdown({ className = "" }: OfferCountdownProps) 
       className={`rounded-2xl border-2 border-red-200 bg-gradient-to-br from-red-600 via-red-700 to-red-900 px-4 py-4 text-center text-white shadow-[0_12px_32px_rgba(220,38,38,0.45)] ring-1 ring-red-400/50 sm:px-6 sm:py-5 ${className}`}
     >
       <p className="text-xs font-black uppercase tracking-[0.2em] sm:text-sm">
-        Offer resets in
+        Offer ends in
       </p>
       <div className="mx-auto mt-3 flex max-w-[360px] items-center justify-center gap-2 sm:gap-3">
         {[
