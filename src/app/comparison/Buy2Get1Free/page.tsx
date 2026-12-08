@@ -7,7 +7,7 @@ import XVideoUsecase from "@/components/scentmason/XVideoUsecase";
 import XImageUseCase from "@/components/scentmason/XImageUseCase";
 import SocialTestimonial from "@/components/scentmason/SocialTestimonia";
 import ScentMasonFAQ from "@/components/scentmason/ScentMasonFAQ";
-import BuyTwoGetOneOrderForm from "@/components/scentmason/BuyTwoGetOneOrderForm";
+import OrderFormBuy2Get1Free from "@/components/scentmason/OrderFormBuy2Get1Free";
 import PurchaseNotification from "@/components/scentmason/PurchaseNotification";
 import OfferCountdown from "@/components/scentmason/OfferCountdown";
 
@@ -262,7 +262,7 @@ export default function RechargeableDiffuserPage() {
 
           <OfferCountdown className="my-6" />
 
-          <BuyTwoGetOneOrderForm />
+          <OrderFormBuy2Get1Free />
         </div>
       </section>
 

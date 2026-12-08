@@ -54,7 +54,7 @@ function formatNaira(amount: number) {
 
 }
 
-export default function BuyTwoGetOneOrderForm() {
+export default function OrderFormBuy2Get1Free() {
 
   const [sets, setSets] = useState<SetOption>("1");
 
@@ -90,9 +90,9 @@ export default function BuyTwoGetOneOrderForm() {
 
   const oilPricing = OIL_PRICING[oil];
 
-  const freeGiftGranted = sets !== "1";
+  const freeDiffuserGranted = sets !== "1";
 
-  const deliveredMachineSets = Number(sets) + (freeGiftGranted ? 1 : 0);
+  const deliveredMachineSets = Number(sets) + (freeDiffuserGranted ? 1 : 0);
 
   const total = setPricing.price + oilPricing.price;
 
@@ -259,9 +259,9 @@ const getOrCreateScentMasonVisitorId = () => {
 
     const finalOil = oil;
 
-    const freeGiftGranted = finalPaidSets !== "1";
+    const freeDiffuserGranted = finalPaidSets !== "1";
 
-    const finalMachineSets = Number(finalPaidSets) + (freeGiftGranted ? 1 : 0);
+    const finalMachineSets = Number(finalPaidSets) + (freeDiffuserGranted ? 1 : 0);
 
     const currentTotal =
 
@@ -379,9 +379,9 @@ const getOrCreateScentMasonVisitorId = () => {
 
         oilBottlesOrdered: Number(finalOil),
 
-        oilBottlesFree: freeGiftGranted ? 1 : 0,
+        oilBottlesFree: 0,
 
-        oilBottlesTotal: Number(finalOil) + (freeGiftGranted ? 1 : 0),
+        oilBottlesTotal: Number(finalOil),
 
         oilPrice: OIL_PRICING[finalOil as OilOption].price,
 
@@ -540,7 +540,7 @@ const getOrCreateScentMasonVisitorId = () => {
 
 📦 Package Selection: ${selectedPackageLabel}
 
-🎁 Free gift: ${freeGiftGranted ? "1 machine + 1 fragrance oil" : "None"}
+🎁 Free gift: ${freeDiffuserGranted ? "1 machine" : "None"}
 
 💧 Fragrance Addon: ${chosenOilLabel}
 
@@ -650,7 +650,7 @@ Please verify my delivery data details and speed up my dispatch assembly!`;
 
                     <p className="mt-1 text-[14px] font-bold text-emerald-700 sm:text-[15px]">
 
-                      + 1 free machine + 1 free fragrance oil
+                      + 1 free machine
 
                     </p>
 
@@ -746,7 +746,7 @@ Please verify my delivery data details and speed up my dispatch assembly!`;
 
             {Number(oil) > 0 ? ` · +${oil} paid extra oil` : ""}
 
-            {freeGiftGranted ? " · Gift included: 1 free machine + 1 free oil" : ""}
+            {freeDiffuserGranted ? " · Gift included: 1 free machine" : ""}
 
           </p>
 
