@@ -6,6 +6,8 @@ export const runtime = "nodejs";
 
 type PurchaseRequestBody = {
   eventId?: string;
+  orderId?: string;
+  source?: string;
   eventSourceUrl?: string;
   fbp?: string;
   fbc?: string;
@@ -21,6 +23,8 @@ type PurchaseRequestBody = {
   city?: string;
   address?: string;
   sets?: string | number;
+  paidSets?: string | number;
+  freeDiffuserGranted?: boolean;
   setPrice?: string | number;
   oilBottlesOrdered?: number;
   oilBottlesFree?: number;
@@ -62,6 +66,37 @@ function cleanIp(value?: string | null) {
   if (ipv4WithPort) ip = ipv4WithPort[1];
 
   return isIP(ip) ? ip : undefined;
+}
+
+async function markTrackingStatus(
+  webhookUrl: string,
+  orderId: string,
+  channel: "meta" | "tiktok",
+  status: "sent" | "failed"
+) {
+  try {
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "markTracking",
+        orderId,
+        channel,
+        status,
+      }),
+      cache: "no-store",
+    });
+    const result = await response.json().catch(() => null);
+
+    return Boolean(
+      response.ok &&
+      result?.success === true &&
+      result?.orderId === orderId
+    );
+  } catch (error) {
+    console.error(`Failed to save ${channel} tracking status:`, error);
+    return false;
+  }
 }
 
 function getClientIp(req: NextRequest) {
@@ -497,6 +532,9 @@ export async function POST(
               content_name:
                 "ScentMason Diffuser",
 
+              order_id:
+                body.orderId || eventId,
+
               content_type:
                 "product",
 
@@ -557,6 +595,18 @@ export async function POST(
       eventId:
         body.eventId,
 
+      orderId:
+        body.orderId || body.eventId,
+
+      idempotencyKey:
+        body.orderId || body.eventId,
+
+      source:
+        body.source || "website",
+
+      eventSourceUrl:
+        body.eventSourceUrl || "",
+
       name:
         body.name || "",
 
@@ -582,6 +632,12 @@ export async function POST(
 
       sets:
         body.sets || "",
+
+      paidSets:
+        body.paidSets || "",
+
+      freeDiffuserGranted:
+        body.freeDiffuserGranted ? "Yes" : "No",
 
       setPrice:
         body.setPrice || "",
@@ -656,11 +712,43 @@ export async function POST(
         .text()
         .catch(() => "");
 
+    let sheetsResult: {
+      success?: boolean;
+      recorded?: boolean;
+      duplicate?: boolean;
+      duplicateReason?: string;
+      requestId?: string;
+      orderId?: string;
+      order_id?: string;
+      metaStatus?: string;
+      tiktokStatus?: string;
+      message?: string;
+    } | null = null;
+
+    try {
+      sheetsResult = JSON.parse(sheetsResponseText);
+    } catch {
+      // A 2xx response without the explicit order acknowledgement is not proof
+      // that the webhook appended or recognized this order.
+    }
+
+    const orderId = body.orderId || eventId;
+    const acknowledgedOrderId =
+      sheetsResult?.orderId || sheetsResult?.order_id;
+    const returnedOrderIdIsValid =
+      acknowledgedOrderId === orderId || sheetsResult?.duplicate === true;
+    const sheetConfirmed =
+      sheetsResponse.ok &&
+      sheetsResult?.success === true &&
+      (sheetsResult.recorded === true || sheetsResult.duplicate === true) &&
+      sheetsResult.requestId === eventId &&
+      returnedOrderIdIsValid;
+
     // ========================================================
     // GOOGLE SHEETS FAILURE = NO PURCHASE
     // ========================================================
 
-    if (!sheetsResponse.ok) {
+    if (!sheetConfirmed) {
       console.error(
         "Google Sheets rejected order:",
         {
@@ -668,7 +756,9 @@ export async function POST(
             sheetsResponse.status,
 
           response:
-            sheetsResponseText,
+            sheetsResponseText.slice(0, 1000),
+          expectedOrderId: orderId,
+          returnedOrderId: acknowledgedOrderId,
         }
       );
 
@@ -690,10 +780,48 @@ export async function POST(
       "✅ Google Sheets confirmed order recording.",
       {
         eventId,
+
+        orderId:
+          body.orderId || eventId,
         status:
           sheetsResponse.status,
       }
     );
+
+    const alreadyRecorded = sheetsResult?.duplicate === true;
+    const canonicalOrderId = acknowledgedOrderId || orderId;
+    const metaCapiWasSent = sheetsResult?.metaStatus === "sent";
+    const tiktokCapiWasSent = sheetsResult?.tiktokStatus === "sent";
+
+    if (alreadyRecorded && canonicalOrderId !== eventId) {
+      return NextResponse.json({
+        success: true,
+        orderRecorded: true,
+        alreadyRecorded: true,
+        duplicateOrder: true,
+        purchaseReady: false,
+        metaCapiSent: true,
+        tiktokCapiSent: true,
+        eventId,
+        orderId: canonicalOrderId,
+        duplicateReason: sheetsResult?.duplicateReason,
+        message: "A matching order was already recorded within the last 24 hours.",
+      });
+    }
+
+    if (alreadyRecorded && metaCapiWasSent) {
+      return NextResponse.json({
+        success: true,
+        orderRecorded: true,
+        alreadyRecorded: true,
+        purchaseReady: true,
+        metaCapiSent: true,
+        tiktokCapiSent: tiktokCapiWasSent,
+        eventId,
+        orderId: canonicalOrderId,
+        message: "This order was already recorded.",
+      });
+    }
 
     // ========================================================
     // 2. NOW FIRE META CAPI PURCHASE
@@ -704,8 +832,13 @@ export async function POST(
     // This is the FIRST point at which Purchase is allowed.
     // ========================================================
 
-    const capiResults =
-      await Promise.all(
+    const capiResults = metaCapiWasSent
+      ? activeAccounts.map((account) => ({
+          accountId: account.id,
+          ok: true,
+          json: null,
+        }))
+      : await Promise.all(
         activeAccounts.map(
           async (account) => {
             try {
@@ -738,7 +871,15 @@ export async function POST(
                   .json()
                   .catch(() => null);
 
-              if (!response.ok) {
+              const apiAccepted = Boolean(
+                response.ok &&
+                json &&
+                !json.error &&
+                (typeof json.events_received !== "number" ||
+                  json.events_received > 0)
+              );
+
+              if (!apiAccepted) {
                 console.error(
                   `Meta Purchase CAPI failed for account ${account.id}:`,
                   response.status,
@@ -751,7 +892,7 @@ export async function POST(
                   account.id,
 
                 ok:
-                  response.ok,
+                  apiAccepted,
 
                 json,
               };
@@ -781,6 +922,21 @@ export async function POST(
         (result) =>
           result.ok
       ).length;
+    const metaCapiDelivered = successfulMetaAccounts === activeAccounts.length;
+
+    const metaStatusSaved = await markTrackingStatus(
+      googleSheetsUrl,
+      orderId,
+      "meta",
+      metaCapiDelivered ? "sent" : "failed"
+    );
+    if (!metaStatusSaved) {
+      console.error("Meta CAPI status was not saved to the order sheet.", {
+        orderId: canonicalOrderId,
+        metaCapiDelivered,
+      });
+    }
+    const metaCapiSent = metaCapiDelivered && metaStatusSaved;
 
     // ========================================================
     // META FAILURE
@@ -796,13 +952,18 @@ export async function POST(
     // actual order.
     // ========================================================
 
-    if (
-      successfulMetaAccounts === 0
-    ) {
+    if (!metaCapiSent) {
       console.error(
-        "⚠️ Order recorded successfully, but all Meta CAPI Purchase requests failed.",
+        "⚠️ Order recorded, but Meta CAPI delivery or its status confirmation is incomplete.",
         {
           eventId,
+
+          orderId:
+            body.orderId || eventId,
+
+          successfulMetaAccounts,
+
+          metaStatusSaved,
         }
       );
 
@@ -816,9 +977,17 @@ export async function POST(
           true,
 
         capiSuccess:
-          false,
+          metaCapiDelivered,
 
         eventId,
+
+        orderId: canonicalOrderId,
+
+        alreadyRecorded,
+
+        metaCapiSent: false,
+
+        tiktokCapiSent: tiktokCapiWasSent,
 
         message:
           "Order recorded successfully.",
@@ -851,11 +1020,19 @@ export async function POST(
         true,
 
       capiSuccess:
-        true,
+        metaCapiDelivered,
 
       successfulMetaAccounts,
 
       eventId,
+
+      orderId: canonicalOrderId,
+
+      alreadyRecorded,
+
+      metaCapiSent,
+
+      tiktokCapiSent: tiktokCapiWasSent,
 
       deduplication: {
         enabled:

@@ -78,6 +78,7 @@ export default function OrderFormBuy2Get1Free() {
 
   const [submitted, setSubmitted] = useState(false);
 
+
   const [submittedTotal, setSubmittedTotal] = useState<number | null>(null);
 
 
@@ -295,11 +296,22 @@ const getOrCreateScentMasonVisitorId = () => {
 
     }
 
-    const orderFingerprint = `sm_buy_two_get_one_order_${cleanPhone}_${finalPaidSets}_${finalOil}`;
+    const normalizedFingerprintPhone = cleanPhone.replace(/\D/g, "");
+    const orderFingerprint = `sm_buy_two_get_one_order_${normalizedFingerprintPhone}_${finalPaidSets}_${finalOil}`;
+    const legacyOrderFingerprint = `sm_buy_two_get_one_order_${cleanPhone}_${finalPaidSets}_${finalOil}`;
+    const pendingEventIdKey = `${orderFingerprint}_pending_event_id`;
+    const legacyPendingEventIdKey = `${legacyOrderFingerprint}_pending_event_id`;
 
     if (typeof window !== "undefined") {
 
-      const previousOrderTimestamp = localStorage.getItem(orderFingerprint);
+      let previousOrderTimestamp: string | null = null;
+      try {
+        previousOrderTimestamp =
+          localStorage.getItem(orderFingerprint) ||
+          localStorage.getItem(legacyOrderFingerprint);
+      } catch {
+        // Storage may be unavailable in restricted browsing modes.
+      }
 
       if (previousOrderTimestamp) {
 
@@ -311,7 +323,11 @@ const getOrCreateScentMasonVisitorId = () => {
           : Date.now();
 
         if (!Number.isFinite(parsedTimestamp)) {
-          localStorage.setItem(orderFingerprint, String(submittedAt));
+          try {
+            localStorage.setItem(orderFingerprint, String(submittedAt));
+          } catch {
+            // Continue with server-side order protection.
+          }
         }
 
         if (Date.now() - submittedAt < 24 * 60 * 60 * 1000) {
@@ -319,7 +335,11 @@ const getOrCreateScentMasonVisitorId = () => {
           return;
         }
 
-        localStorage.removeItem(orderFingerprint);
+        try {
+          localStorage.removeItem(orderFingerprint);
+        } catch {
+          // Continue with a fresh submission ID.
+        }
 
       }
 
@@ -327,7 +347,32 @@ const getOrCreateScentMasonVisitorId = () => {
 
     setSubmitting(true);
 
-    const sharedEventId = `sm_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    // Keep one submission ID until the server confirms this order. If the
+    // response is lost and the customer retries, the request reuses the ID.
+    let sharedEventId = "";
+    try {
+      const savedEventId =
+        localStorage.getItem(pendingEventIdKey) ||
+        localStorage.getItem(legacyPendingEventIdKey);
+      if (savedEventId && /^sm_buy2g1_[a-zA-Z0-9_-]{16,100}$/.test(savedEventId)) {
+        sharedEventId = savedEventId;
+      }
+    } catch {
+      // Continue with an in-memory ID when browser storage is unavailable.
+    }
+
+    if (!sharedEventId) {
+      const randomId =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `${Date.now()}_${Math.random().toString(36).substring(2, 12)}`;
+      sharedEventId = `sm_buy2g1_${randomId}`;
+      try {
+        localStorage.setItem(pendingEventIdKey, sharedEventId);
+      } catch {
+        // Server-side idempotency remains the authoritative duplicate guard.
+      }
+    }
 
     const currentUrl = typeof window !== "undefined" ? window.location.href : "";
 
@@ -355,6 +400,10 @@ const getOrCreateScentMasonVisitorId = () => {
 
         eventId: sharedEventId,
 
+        orderId: sharedEventId,
+
+        source: "comparison_buy2get1free",
+
         eventSourceUrl: currentUrl,
 
         referrer: typeof document !== "undefined" ? document.referrer : undefined,
@@ -374,6 +423,10 @@ const getOrCreateScentMasonVisitorId = () => {
         address: cleanAddress,
 
         sets: finalMachineSets,
+
+        paidSets: Number(finalPaidSets),
+
+        freeDiffuserGranted,
 
         setPrice: SET_PRICING[finalPaidSets as SetOption].price,
 
@@ -411,54 +464,101 @@ const getOrCreateScentMasonVisitorId = () => {
 
       if (!metaResponse.ok) throw new Error("Primary order recording engine failed");
 
-      const metaResult = await metaResponse.json();
+      let metaResult = await metaResponse.json();
 
-      if (!metaResult?.success || !metaResult?.orderRecorded) {
+      if (
+        !metaResult?.success ||
+        !metaResult?.orderRecorded ||
+        metaResult?.eventId !== sharedEventId ||
+        (!metaResult?.alreadyRecorded && metaResult?.orderId !== sharedEventId) ||
+        !metaResult?.orderId
+      ) {
 
         throw new Error("Order was not confirmed as recorded");
 
       }
 
-      const numericValue = Number(currentTotal) || 0;
+      if (!metaResult.metaCapiSent && !metaResult.duplicateOrder) {
+        try {
+          const retryResponse = await fetch("/api/track/purchase", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(unifiedOrderPayload),
+          });
+          const retryResult = await retryResponse.json().catch(() => null);
 
-      try {
-        const tiktokResponse = await fetch("/api/track/tiktok/purchase", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            eventName: "Purchase",
-            eventId: sharedEventId,
-            eventSourceUrl: currentUrl,
-            referrer: typeof document !== "undefined" ? document.referrer : undefined,
-            ttp: getCookie("_ttp"),
-            ttclid: getCookie("ttclid"),
-            phone: cleanPhone,
-            total: numericValue,
-            customData: {
-              content_name: "ScentMason Diffuser",
-              content_id: "scentmason_diffuser",
-              quantity: finalMachineSets,
-            },
-          }),
-        });
-
-        const tiktokResult = await tiktokResponse.json().catch(() => null);
-
-        if (!tiktokResponse.ok || !tiktokResult?.success) {
-          console.error("TikTok CAPI Purchase tracking failed:", {
-            status: tiktokResponse.status,
-            result: tiktokResult,
+          if (
+            retryResponse.ok &&
+            retryResult?.success &&
+            retryResult?.orderRecorded &&
+            retryResult?.eventId === sharedEventId &&
+            retryResult?.orderId
+          ) {
+            metaResult = retryResult;
+          } else {
+            console.error("Meta CAPI retry was not confirmed:", {
+              status: retryResponse.status,
+              result: retryResult,
+              eventId: sharedEventId,
+            });
+          }
+        } catch (retryError) {
+          console.error("Meta CAPI retry exception:", {
+            error: retryError,
             eventId: sharedEventId,
           });
         }
-      } catch (tiktokError) {
-        console.error("TikTok CAPI Purchase tracking exception:", {
-          error: tiktokError,
-          eventId: sharedEventId,
-        });
       }
 
-      if (typeof window !== "undefined" && (window as any).fbq) {
+      const numericValue = Number(currentTotal) || 0;
+      let tiktokCapiSent = Boolean(metaResult.tiktokCapiSent);
+
+      for (let attempt = 0; attempt < 2 && !tiktokCapiSent; attempt += 1) {
+        try {
+          const tiktokResponse = await fetch("/api/track/tiktok/purchase", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              eventName: "Purchase",
+              eventId: sharedEventId,
+              orderId: sharedEventId,
+              source: "comparison_buy2get1free",
+              eventSourceUrl: currentUrl,
+              referrer: typeof document !== "undefined" ? document.referrer : undefined,
+              ttp: getCookie("_ttp"),
+              ttclid: getCookie("ttclid"),
+              phone: cleanPhone,
+              total: numericValue,
+              customData: {
+                content_name: "ScentMason Diffuser",
+                content_id: "scentmason_diffuser",
+                quantity: finalMachineSets,
+                order_id: sharedEventId,
+              },
+            }),
+          });
+
+          const tiktokResult = await tiktokResponse.json().catch(() => null);
+          tiktokCapiSent = Boolean(tiktokResponse.ok && tiktokResult?.success);
+
+          if (!tiktokCapiSent) {
+            console.error("TikTok CAPI Purchase tracking failed:", {
+              attempt: attempt + 1,
+              status: tiktokResponse.status,
+              result: tiktokResult,
+              eventId: sharedEventId,
+            });
+          }
+        } catch (tiktokError) {
+          console.error("TikTok CAPI Purchase tracking exception:", {
+            attempt: attempt + 1,
+            error: tiktokError,
+            eventId: sharedEventId,
+          });
+        }
+      }
+
+      if (!metaResult.alreadyRecorded && typeof window !== "undefined" && (window as any).fbq) {
 
         (window as any).fbq(
 
@@ -476,6 +576,8 @@ const getOrCreateScentMasonVisitorId = () => {
 
             num_items: finalMachineSets,
 
+            order_id: sharedEventId,
+
           },
 
           { eventID: sharedEventId }
@@ -484,7 +586,7 @@ const getOrCreateScentMasonVisitorId = () => {
 
       }
 
-      if (typeof window !== "undefined" && (window as any).ttq) {
+      if (!metaResult.alreadyRecorded && typeof window !== "undefined" && (window as any).ttq) {
 
         (window as any).ttq.identify({ phone_number: cleanTikTokPhone });
 
@@ -503,6 +605,7 @@ const getOrCreateScentMasonVisitorId = () => {
             currency: "NGN",
 
             quantity: finalMachineSets,
+            order_id: sharedEventId,
 
           },
 
@@ -512,7 +615,17 @@ const getOrCreateScentMasonVisitorId = () => {
 
       }
 
-      if (typeof window !== "undefined") localStorage.setItem(orderFingerprint, String(Date.now()));
+      if (typeof window !== "undefined") {
+        try {
+          if (metaResult.metaCapiSent && tiktokCapiSent) {
+            localStorage.setItem(orderFingerprint, String(Date.now()));
+            localStorage.removeItem(pendingEventIdKey);
+            localStorage.removeItem(legacyPendingEventIdKey);
+          }
+        } catch {
+          // The order is already confirmed by the server.
+        }
+      }
 
       setSubmittedTotal(numericValue);
 

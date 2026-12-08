@@ -5,12 +5,14 @@ export const runtime = "nodejs";
 
 type TikTokPurchaseRequestBody = {
   eventId?: string;
+  orderId?: string;
   eventSourceUrl?: string;
   referrer?: string;
   ttp?: string;
   ttclid?: string;
   phone?: string;
   eventName?: string; 
+  source?: string;
   total?: string | number; 
   customData?: Record<string, unknown>;
 };
@@ -72,6 +74,57 @@ function getTikTokEnv() {
   };
 }
 
+async function readOrderTrackingStatus(webhookUrl: string, orderId: string) {
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "getOrderStatus",
+      eventId: orderId,
+      orderId,
+      idempotencyKey: orderId,
+    }),
+    cache: "no-store",
+  });
+  const result = await response.json().catch(() => null);
+
+  if (
+    !response.ok ||
+    result?.success !== true ||
+    result?.recorded !== true ||
+    result?.orderId !== orderId
+  ) {
+    throw new Error("Order webhook did not confirm the TikTok tracking record.");
+  }
+
+  return result as { tiktokStatus?: string };
+}
+
+async function markTikTokStatus(
+  webhookUrl: string,
+  orderId: string,
+  status: "sent" | "failed"
+) {
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "markTracking",
+      orderId,
+      channel: "tiktok",
+      status,
+    }),
+    cache: "no-store",
+  });
+  const result = await response.json().catch(() => null);
+
+  return Boolean(
+    response.ok &&
+    result?.success === true &&
+    result?.orderId === orderId
+  );
+}
+
 export async function GET() {
   const { pixelCode, accessToken, testEventCode } = getTikTokEnv();
   return NextResponse.json({
@@ -118,6 +171,46 @@ export async function POST(req: NextRequest) {
     // Aligned: Dynamically reads payload "Purchase" event sent by frontend form
     const eventName = body.eventName || "Purchase"; 
     const eventId = body.eventId;
+
+    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+    let currentTiktokStatus: string | undefined;
+
+    if (body.source === "comparison_buy2get1free") {
+      if (!sheetsWebhookUrl) {
+        return NextResponse.json(
+          { success: false, message: "Order status store is unavailable." },
+          { status: 503 }
+        );
+      }
+
+      try {
+        const orderStatus = await readOrderTrackingStatus(
+          sheetsWebhookUrl,
+          body.orderId || eventId
+        );
+        currentTiktokStatus = orderStatus.tiktokStatus;
+      } catch (statusError) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Order status could not be confirmed before TikTok tracking.",
+            error: statusError instanceof Error ? statusError.message : "Unknown error",
+          },
+          { status: 502 }
+        );
+      }
+
+      if (currentTiktokStatus === "sent") {
+        return NextResponse.json({
+          success: true,
+          alreadySent: true,
+          eventName,
+          eventId,
+          orderId: body.orderId || eventId,
+        });
+      }
+    }
+
     const userAgent = req.headers.get("user-agent") || undefined;
     const clientIp = getClientIp(req);
     const normalizedPhone = normalizeNigerianPhoneForTikTok(body.phone);
@@ -148,6 +241,7 @@ export async function POST(req: NextRequest) {
             currency: "NGN",
             value: body.total, 
             ...body.customData,
+            order_id: body.orderId || body.eventId,
           }),
         },
       ],
@@ -168,7 +262,40 @@ export async function POST(req: NextRequest) {
 
     const result = await response.json().catch(() => null);
 
-    if (!response.ok) {
+    const apiAccepted = response.ok && result?.code === 0;
+    let statusSaved = true;
+
+    if (body.source === "comparison_buy2get1free" && sheetsWebhookUrl) {
+      statusSaved = await markTikTokStatus(
+        sheetsWebhookUrl,
+        body.orderId || eventId,
+        apiAccepted ? "sent" : "failed"
+      ).catch((statusError) => {
+        console.error("Could not persist TikTok Events API status:", statusError);
+        return false;
+      });
+
+      if (!statusSaved) {
+        console.error("TikTok status was not saved to the order sheet.", {
+          orderId: body.orderId || eventId,
+          apiAccepted,
+        });
+      }
+    }
+
+    if (apiAccepted && body.source === "comparison_buy2get1free" && !statusSaved) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "TikTok accepted the event, but its order status was not confirmed.",
+          eventId,
+          orderId: body.orderId || eventId,
+        },
+        { status: 503 }
+      );
+    }
+
+    if (!apiAccepted) {
       console.error("TikTok Events API failed:", {
         status: response.status,
         result,
@@ -187,7 +314,7 @@ export async function POST(req: NextRequest) {
             eventId,
           },
         },
-        { status: 500 }
+        { status: response.ok ? 502 : 500 }
       );
     }
 
